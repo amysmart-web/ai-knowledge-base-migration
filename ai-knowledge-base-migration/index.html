@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Knowledge Base Migration: Reconcile Source Pages</title>
+<meta name="description" content="Reconcile source pages and attachments in a fictional AI knowledge base migration using a mapping table, a caution check and pass conditions.">
+<link rel="canonical" href="https://ai-knowledge-base-migration.onrender.com/ai-knowledge-base-migration/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+</style>
+
+</head>
+<body>
+<main><article>
+<h1>AI Knowledge Base Migration: Reconcile Source Pages</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>AI knowledge base migration goes wrong in a specific way: the file arrives, but the page that explained it does not. You will reconcile a fictional batch of moved content, find the missing context, and write the check you can run next time.</p>
+<p>Paloren explains <a href="https://paloren.ai">its AI delivery services</a> on its website, a useful reference when reconciling migrated pages and attachments against their source.</p>
+<h2>The batch being moved</h2>
+<p>This case is invented. A library team is moving approved guidance from an old intranet into a new knowledge base. The manifest lists four items.</p>
+<table>
+<thead>
+<tr><th>Old location</th><th>Item</th><th>New location</th><th>Status</th></tr>
+</thead>
+<tbody>
+<tr><td>/guides/lifting</td><td>Page: manual lifting guide</td><td>/help/lifting</td><td>moved</td></tr>
+<tr><td>/guides/lifting/form.pdf</td><td>Attachment: risk assessment form</td><td>/help/files/form.pdf</td><td>moved</td></tr>
+<tr><td>/guides/spill</td><td>Page: chemical spill response</td><td>/help/spill</td><td>moved</td></tr>
+<tr><td>/guides/spill/steps.pdf</td><td>Attachment: spill steps</td><td>not listed</td><td>missing</td></tr>
+</tbody>
+</table>
+<p>The manifest says three of four moved, which sounds acceptable. The real question is whether each moved item still means what it meant.</p>
+<h2>Compare page to page</h2>
+<p>Open the old and new versions side by side and read three things in each: the title, any warning or caution box, and the links to attachments.</p>
+<pre><code>Old lifting page, caution box:
+"Only staff who completed the manual handling course
+may use this form."
+
+New lifting page:
+(no caution box)
+Link to form.pdf present</code></pre>
+<p>The form arrived and the link works, so a count of moved files would pass it. But the caution about who may use it was lost. A reader could now find the form through search, fill it in, and have no idea it was restricted. This is an orphaned attachment in spirit, even though nothing is technically orphaned.</p>
+<h2>Reconcile in four columns</h2>
+<p>Extend the manifest so each row records what you actually checked.</p>
+<table>
+<thead>
+<tr><th>Item</th><th>Arrived</th><th>Context intact</th><th>Link works</th><th>Verdict</th></tr>
+</thead>
+<tbody>
+<tr><td>Lifting page</td><td>yes</td><td>caution box missing</td><td>n/a</td><td>fail</td></tr>
+<tr><td>Lifting form</td><td>yes</td><td>page above lost caution</td><td>yes</td><td>fail until page fixed</td></tr>
+<tr><td>Spill page</td><td>yes</td><td>yes</td><td>yes, but target missing</td><td>fail</td></tr>
+<tr><td>Spill steps</td><td>no</td><td>n/a</td><td>n/a</td><td>fail</td></tr>
+</tbody>
+</table>
+<p>All four fail, which is an uncomfortable and useful result. The count said 75 percent; the reconciliation says none are ready.</p>
+<h2>Repair and recheck</h2>
+<ol>
+<li>Restore the caution box on the lifting page, using the old page as the reference.</li>
+<li>Move the spill steps attachment and repair the link from the spill page.</li>
+<li>Add a rule to the migration notes: attachments move with their parent page and are verified together, never as separate counts.</li>
+<li>Update the manifest and rerun the four columns.</li>
+</ol>
+<h2>Pass conditions for a batch</h2>
+<ul>
+<li>Every source item has either a new location or a written reason for retirement.</li>
+<li>Every caution, warning or audience note on a source page appears on its destination page.</li>
+<li>Each attachment link on a destination page opens the file, and the file is the same revision as the source.</li>
+<li>A second person, given only the manifest and the two sites, reaches the same verdicts.</li>
+</ul>
+<h2>A different batch for the second run</h2>
+<p>Try a batch of three items from an invented finance section: an expenses policy page with a footnote naming a deadline, a template spreadsheet, and a pointer page that only links elsewhere. The pointer page is a good test. Ask a colleague whether it should migrate at all. The answer may be that the link should be repaired at its source instead, and a migration plan that cannot say so is incomplete.</p>
+<h2>About Paloren</h2>
+<p>Paloren delivers AI implementation projects. Browse the <a href="https://paloren.ai">publisher homepage</a>.</p>
+</article></main>
+</body>
+</html>
