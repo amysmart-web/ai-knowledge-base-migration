@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Knowledge Base Attachment Recovery: Match the Parent</title>
+<meta name="description" content="Rehearse attachment recovery after a knowledge migration with a fictional manifest that catches a missing file and one linked to the wrong parent.">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+<link rel="canonical" href="https://ai-knowledge-base-migration.onrender.com/ai-knowledge-base-attachment-recovery/">
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Knowledge Base Attachment Recovery: Match the Parent</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>AI knowledge base attachment recovery requires tracing each file to the article revision it belongs to. Two staged pages with similar filenames create a useful migration test. The team can show what it would restore, what it would quarantine and how it would check the reader experience.</p>
+<p>When checking attachments after a knowledge base migration, see Paloren's website for <a href="https://paloren.ai">its implementation services</a>.</p>
+</header>
+<h2>Preserve the original relationship</h2>
+<p>Export a manifest before moving the knowledge base. Include the source article identifier, revision, attachment identifier and original filename for each relationship. Where practical, include the file size or a digest to help detect changes. A matching title is weak evidence when several writers upload forms with default names. Deciding where the file belongs is easier if the export captures the article relationship while it is still intact.</p>
+<p>The receiver should be able to trace the old article to its new revision. Store that correspondence alongside the manifest while the migration runs. Decide whether an attachment supports more than one article. In that case the same file may appear in several relationship rows. The number of files alone cannot tell you whether all the links survived.</p>
+<h2>Try recovering these fictional files</h2>
+<p>An internal service team moves two articles. Article D10 describes the loan of a scanner and includes a collection form. Article D11 describes returning a scanner and has a return form with the same filename. Their source file identifiers differ. A third file, an illustrated packing guide, is shared by the old pages.</p>
+<table>
+<thead>
+<tr><th>Source relationship</th><th>Expected new relationship</th><th>Observed in the rehearsal</th><th>Recovery verdict</th></tr>
+</thead>
+<tbody>
+<tr><td>D10 with file A1</td><td>New article N80 with A1</td><td>A1 is present but linked from N81</td><td>Remove the incorrect link and relink to N80</td></tr>
+<tr><td>D11 with file A2</td><td>N81 with A2</td><td>No migrated copy of A2 found</td><td>Restore A2 from staged archive</td></tr>
+<tr><td>D10 and D11 with file P7</td><td>N80 and N81 both link to P7</td><td>One copy exists and both links resolve</td><td>Preserve the shared relationship</td></tr>
+</tbody>
+</table>
+<p>After restoring A2, compare its content with the source manifest evidence. The destination should show the return form with the original field labels. Have a reviewer open the attachment from the published staging article instead of browsing the storage directory. That checks the route a reader will actually take. Do the same for the relinked collection form. A file can be present in storage and still be unreachable or attached to the wrong page.</p>
+<section class="panel takeaways">
+<h2>Record what an operator should quarantine</h2>
+<p>During the rehearsal, add a file named form.pdf with no original article reference. Ask the migration operator what they would need to locate its parent. The operator should avoid attaching it to either article until someone can show an original relationship, or document a new editorial decision about where it belongs. Record the temporary storage location and owner so the unmatched file can be found later.</p>
+<p>Keep document access settings in scope when a file contains internal material. Use a staged account with the same intended access as the eventual reader. Separately test that a staged reader who should lack access cannot open the attachment from a copied address. These two checks give the release owner evidence about whether restoring the link changed who can find or open the material.</p>
+</section>
+<section class="panel action">
+<h2>Request a reader-level spot check</h2>
+<p>Before the migration owner signs, hand both new article links to someone who did not prepare the import. Ask them to identify the collection and return forms by what they do, open each packing guide link and mark any missing file. Preserve those results beside the manifest. The test passes when all four expected relationships resolve correctly and the unmatched file is still held for review.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren works on <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>
