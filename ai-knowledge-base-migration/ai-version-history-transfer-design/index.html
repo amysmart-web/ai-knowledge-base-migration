@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Version History Transfer Design: Specify</title>
+<meta name="description" content="Use the revision migration mapping grid for version history transfer design. Compare three fictional records and check the evidence.">
+<link rel="canonical" href="https://ai-knowledge-base-migration.onrender.com/ai-version-history-transfer-design/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Version History Transfer Design: Specify</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An AI version history transfer design preserves what changed, when and under whose authority across a knowledge-base move. Stage a three-record revision mapping with one published update, one draft and one archive link so the new version list can be checked.</p>
+<p>Paloren describes <a href="https://paloren.ai">its AI implementation work</a> online for teams investigating version history transfer.</p>
+</header>
+<h2>Set the rule for version history transfer</h2>
+<p>Map article ID, revision ID, parent, publication state and both time fields. Keep source edit time separate from destination import time. The migration lead decides what to do with missing parent links. Exclude purge and permanent history rewriting from the transfer job.</p>
+<p>Write the rule for version history transfer with the content migration lead before configuration. Mark the field in Published edit VH1 that establishes who may decide. In Unreleased draft VH2, pick the effective trigger for version history transfer. Ask the content migration lead to trace both inputs to the version history transfer source. Log the revision for Published edit VH1.</p>
+<h2>Revision migration mapping grid</h2>
+<p>The revision migration mapping grid uses fictional records. Stage Published edit VH1, Unreleased draft VH2 and Missing parent VH3 in separate trials. The content migration lead should record observations from version history transfer. To replay Unreleased draft VH2, retain its starting revision.</p>
+<table>
+<thead>
+<tr><th>Design case</th><th>Input to keep</th><th>Intended behaviour</th></tr>
+</thead>
+<tbody>
+<tr><td>Published edit VH1</td><td>Source article K19 has two published versions with distinct dates, policy owners and revision notes. The second version corrects a service location.</td><td>The destination keeps both records and identifies the second as current. An archived view can display the first with its original revision date.</td></tr>
+<tr><td>Unreleased draft VH2</td><td>A third draft exists in the source and has text that differs from the active release. The draft is available only to the drafting group.</td><td>The destination retains it in a restricted working area with its status intact. Current search retrieves the second version and ignores draft text.</td></tr>
+<tr><td>Missing parent VH3</td><td>A revision export contains a pointer to a prior version outside the imported collection. Its body and last published date are still present.</td><td>The import flags the missing parent and retains its source reference. The migration lead chooses whether to import the parent or log a documented break before release.</td></tr>
+</tbody>
+</table>
+<p>Use Unreleased draft VH2 to choose mandatory inputs for version history transfer. Route Unreleased draft VH2 to the content migration lead if held. In Missing parent VH3, what event should prompt action by the content migration lead? Keep the inputs that decide version history transfer separate from evidence kept for subsequent version history transfer review.</p>
+<section class="panel takeaways">
+<h2>Draw the boundary for version history transfer</h2>
+<p>Take an older published version and load it after the newest version to test what determines “current”. Confirm that display order follows source revision semantics. A later import event must never promote an older policy without the owner&#x27;s decision.</p>
+<p>Change only the decisive field in Missing parent VH3. What decision for version history transfer follows now? Have the content migration lead trace it to Missing parent VH3&#x27;s changed input. Specify the event that Missing parent VH3 would leave. Send any design gaps in Published edit VH1&#x27;s ordinary path to the content migration lead before configuring version history transfer.</p>
+</section>
+<section class="panel action">
+<h2>Record the next decision on version history transfer</h2>
+<p>Create a mapping entry for each source revision and show its destination reference, visibility and prior pointer. Review any missing link in that sheet before the migration owner signs off on the article history.</p>
+</section>
+</article></main>
+</body>
+</html>

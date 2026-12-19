@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Partial Import Recovery Handoff: Retry Missing Rows</title>
+<meta name="description" content="Use a fictional case and a import recovery register to review partial import recovery. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-knowledge-base-migration.onrender.com/ai-partial-import-recovery-handoff/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Partial Import Recovery Handoff: Retry Missing Rows</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Hand over recovery from a partial import with enough evidence to retry only the missing records and avoid reapplying successful writes.</p>
+<p>On partial import recovery, Paloren describes <a href="https://paloren.ai">AI implementation work</a> online.</p>
+</header>
+<h2>Prepare the import recovery register</h2>
+<p>Put the incoming data operator in the receiving seat for a staged file with ten identified records. Read the import recovery register together. Have the incoming data operator deal with a complete import with one receipt for each input row. If an interrupted import after six rows commit exposes a gap, record what help the incoming data operator needed for a staged file with ten identified records.</p>
+<p>The target system is the source for commit status. A client timeout can happen after a write has already been accepted.</p>
+<p>Before retry, export the match status of all ten input IDs. Label completed rows with target receipts and pending rows with the current blocking reason. A single import message can conceal a mix of committed and uncommitted writes. If the blocked field is fixed, the receiver should retry only the still-missing IDs and verify their receipts against the same source list.</p>
+<h2>Compare the two cases</h2>
+<p>For a staged file with ten identified records, compare both fictional outcomes in the import recovery register. Check what changed for an interrupted import after six rows commit.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A complete import with one receipt for each input row</td><td>The receiving operator can match all ten IDs to committed target records before accepting the import.</td><td>The ten receipts and target records align without an unexplained difference.</td></tr>
+<tr><td>An interrupted import after six rows commit</td><td>The incoming operator isolates the remaining four and accepts the issue before attempting a scoped retry.</td><td>The operator identifies the six committed IDs and holds the retry. One of the four pending records has a missing required field.</td></tr>
+</tbody>
+</table>
+<p>The handoff passes because the new operator can reconcile completed work and controls the unfinished issue. Completion awaits the repair.</p>
+<section class="panel takeaways">
+<h2>What the incoming data operator should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a complete import with one receipt for each input row reached the incoming data operator. In the import recovery register, attach the initial record for a staged file with ten identified records.</li>
+<li><strong>Identify the trigger.</strong> For an interrupted import after six rows commit, mark what changed in the import recovery register. Have the incoming data operator verify the trigger against a staged file with ten identified records.</li>
+<li><strong>Set the follow-up.</strong> Ask the incoming data operator who will supply a corrected value for the blocked row and a retained manifest. Set the next review in the import recovery register and record the disposition of an interrupted import after six rows commit beside the evidence.</li>
+</ul>
+<p>Reopen an interrupted import after six rows commit from the import recovery register. Before a staged file with ten identified records changes, have the incoming data operator retrieve the result for a complete import with one receipt for each input row. For the open case, use a corrected value for the blocked row and a retained manifest to decide whether an interrupted import after six rows commit needs another replay. Keep the earlier import recovery register entry beside its replay. Give the incoming data operator both decisions for a staged file with ten identified records.</p>
+<p>The incoming data operator needs a corrected value for the blocked row and a retained manifest. Keep the checked six outside the scoped retry. Leave the unresolved item with the receiving operator and record what three eligible rows can proceed.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Ask the operator to rerun the comparison after the scoped retry and point to each source ID that now appears exactly once. Reopen any record with unclear commit state instead of resending the full file.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>

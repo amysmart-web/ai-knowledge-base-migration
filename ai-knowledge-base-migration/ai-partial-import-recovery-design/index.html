@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Partial Import Recovery Design: Specify</title>
+<meta name="description" content="Use the import recovery decision table for partial import recovery design. Compare three fictional records and check the evidence.">
+<link rel="canonical" href="https://ai-knowledge-base-migration.onrender.com/ai-partial-import-recovery-design/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Partial Import Recovery Design: Specify</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>AI partial import recovery design separates records that can be retried from records already committed to the destination. Use a staged knowledge import with a checkpoint and a failure report so the migration lead can define a restart route without duplicating articles.</p>
+<p>Paloren explains <a href="https://paloren.ai">its AI implementation work</a> on its website for teams exploring partial import recovery.</p>
+</header>
+<h2>Set the rule for partial import recovery</h2>
+<p>Index retries by source ID and revision, with component statuses for body, attachments and metadata. The migration lead approves recovery of uncertain commits. Exclude automatic publication, duplicate content deletion and recovery against an unverified destination workspace.</p>
+<p>Write the rule for partial import recovery with the migration lead before configuration. Mark the field in Committed record PI1 that establishes who may decide. In Failed content PI2, pick the effective trigger for partial import recovery. Ask the migration lead to trace both inputs to the partial import recovery source. Log the revision for Committed record PI1.</p>
+<h2>Import recovery decision table</h2>
+<p>The import recovery decision table uses fictional records. Stage Committed record PI1, Failed content PI2 and Ambiguous commit PI3 in separate trials. The migration lead should record observations from partial import recovery. To replay Failed content PI2, retain its starting revision.</p>
+<table>
+<thead>
+<tr><th>Design case</th><th>Input to keep</th><th>Intended behaviour</th></tr>
+</thead>
+<tbody>
+<tr><td>Committed record PI1</td><td>An article has a destination ID, verified source revision and complete content. The import summary stopped before marking the batch finished.</td><td>The recovery check takes the destination receipt as proof of that article&#x27;s commit. The retry excludes it and keeps its mapping.</td></tr>
+<tr><td>Failed content PI2</td><td>A source image could not be copied. The destination contains a draft record with the article ID and image reference, but the required image is missing.</td><td>The workflow replaces the draft&#x27;s failed component after validating source access. It never advances the article to published status during recovery.</td></tr>
+<tr><td>Ambiguous commit PI3</td><td>The transfer timed out after sending the article body. The destination API returned no receipt, and the checkpoint has the last seen source revision only.</td><td>The migration lead confirms whether the destination already has the source ID and revision. The retry waits while the operation&#x27;s outcome is uncertain.</td></tr>
+</tbody>
+</table>
+<p>Use Failed content PI2 to choose mandatory inputs for partial import recovery. Route Failed content PI2 to the migration lead if held. In Ambiguous commit PI3, what event should prompt action by the migration lead? Keep the inputs that decide partial import recovery separate from evidence kept for subsequent partial import recovery review.</p>
+<section class="panel takeaways">
+<h2>Draw the boundary for partial import recovery</h2>
+<p>Make the attachment copy succeed just before the recovery job starts. Verify how the job recognises its new receipt. Record the destination state immediately before the retry and ensure success means one complete record with the expected components.</p>
+<p>Change only the decisive field in Ambiguous commit PI3. What decision for partial import recovery follows now? Have the migration lead trace it to Ambiguous commit PI3&#x27;s changed input. Specify the event that Ambiguous commit PI3 would leave. Send any design gaps in Committed record PI1&#x27;s ordinary path to the migration lead before configuring partial import recovery.</p>
+</section>
+<section class="panel action">
+<h2>Record the next decision on partial import recovery</h2>
+<p>Write a recovery sheet listing each source ID, observed status and next action. Review PI3 and run the retry in staging. Reconcile complete, held and skipped records before committing to a repeat on the migration queue.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren provides <a href="https://paloren.ai">AI implementation for teams</a>.</p>
+</article></main>
+</body>
+</html>
