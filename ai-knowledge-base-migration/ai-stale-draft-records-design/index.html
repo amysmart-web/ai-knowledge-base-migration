@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Stale Draft Records Design: Specify</title>
+<meta name="description" content="Use the draft lifecycle migration rules for stale draft records design. Compare three fictional records and check the evidence.">
+<link rel="canonical" href="https://ai-knowledge-base-migration.onrender.com/ai-stale-draft-records-design/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Stale Draft Records Design: Specify</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>AI stale draft records design defines what to keep when a knowledge-base move uncovers unpublished material, abandoned reviews and published articles with newer draft siblings. Use staged content records that preserve the distinction between changed text and approved guidance.</p>
+<p>Paloren describes <a href="https://paloren.ai">its AI implementation work</a> online for teams investigating stale draft records.</p>
+</header>
+<h2>Set the rule for stale draft records</h2>
+<p>Map draft status, publication history, business owner and review references as independent fields. Decide what counts as a stale draft using business review events. Exclude publishing internal drafts and deleting them solely because their last edit preceded the migration.</p>
+<p>Write the rule for stale draft records with the knowledge migration owner before configuration. Mark the field in Live sibling DS1 that establishes who may decide. In Orphaned draft DS2, pick the effective trigger for stale draft records. Ask the knowledge migration owner to trace both inputs to the stale draft records source. Log the revision for Live sibling DS1.</p>
+<h2>Draft lifecycle migration rules</h2>
+<p>The draft lifecycle migration rules uses fictional records. Stage Live sibling DS1, Orphaned draft DS2 and Awaiting review DS3 in separate trials. The knowledge migration owner should record observations from stale draft records. To replay Orphaned draft DS2, retain its starting revision.</p>
+<table>
+<thead>
+<tr><th>Design case</th><th>Input to keep</th><th>Intended behaviour</th></tr>
+</thead>
+<tbody>
+<tr><td>Live sibling DS1</td><td>Published revision B is current. A later unpublished copy contains notes from an unresolved review and has yet to complete the ordinary approval route.</td><td>The import keeps B as current and deposits the later draft in the restricted review area with the existing owner and source reference.</td></tr>
+<tr><td>Orphaned draft DS2</td><td>A draft has no matching published article and its owner role was closed during a team change. Its update time is recent because an export tool touched it.</td><td>The migration flags it for owner assignment. The new timestamp remains visible as a technical event and does not change the document&#x27;s publication status.</td></tr>
+<tr><td>Awaiting review DS3</td><td>An approved review ticket references draft C, but the approval action points to an earlier revision. Draft C was edited after that action.</td><td>The workflow retains C for a new check and preserves the mismatched approval reference. The migration owner decides whether to transfer the open review.</td></tr>
+</tbody>
+</table>
+<p>Use Orphaned draft DS2 to choose mandatory inputs for stale draft records. Route Orphaned draft DS2 to the knowledge migration owner if held. In Awaiting review DS3, what event should prompt action by the knowledge migration owner? Keep the inputs that decide stale draft records separate from evidence kept for subsequent stale draft records review.</p>
+<section class="panel takeaways">
+<h2>Draw the boundary for stale draft records</h2>
+<p>Choose a draft that qualifies for transfer but has restricted attachments. Verify destination visibility for the draft, attached material and search index separately. Mark the content held if any component would expose a working version to general readers.</p>
+<p>Change only the decisive field in Awaiting review DS3. What decision for stale draft records follows now? Have the knowledge migration owner trace it to Awaiting review DS3&#x27;s changed input. Specify the event that Awaiting review DS3 would leave. Send any design gaps in Live sibling DS1&#x27;s ordinary path to the knowledge migration owner before configuring stale draft records.</p>
+</section>
+<section class="panel action">
+<h2>Record the next decision on stale draft records</h2>
+<p>Prepare a disposition sheet with keep current, move to review and hold for assignment. Ask the migration owner to sign the policy and demonstrate that DS3 keeps its unresolved approval visible after import.</p>
+</section>
+</article></main>
+</body>
+</html>
